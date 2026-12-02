@@ -1,0 +1,4 @@
+﻿  cpp2.cpp
+D:\CPPproj\cpp2\cpp2\cpp2.cpp(142,67): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
+D:\CPPproj\cpp2\cpp2\cpp2.cpp(228,59): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
+  cpp2.vcxproj -> D:\CPPproj\cpp2\x64\Debug\cpp2.exe

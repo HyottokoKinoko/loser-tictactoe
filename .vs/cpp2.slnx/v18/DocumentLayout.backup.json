@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CPPproj\\cpp2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0C294197-131F-4626-ACE6-5BA2DB231C37}|cpp2\\cpp2.vcxproj|D:\\CPPproj\\cpp2\\cpp2\\cpp2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0C294197-131F-4626-ACE6-5BA2DB231C37}|cpp2\\cpp2.vcxproj|solutionrelative:cpp2\\cpp2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "cpp2.cpp",
+              "DocumentMoniker": "D:\\CPPproj\\cpp2\\cpp2\\cpp2.cpp",
+              "RelativeDocumentMoniker": "cpp2\\cpp2.cpp",
+              "ToolTip": "D:\\CPPproj\\cpp2\\cpp2\\cpp2.cpp",
+              "RelativeToolTip": "cpp2\\cpp2.cpp",
+              "ViewState": "AgIAADkAAAAAAAAAAAAYwFcAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-02T12:57:29.976Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

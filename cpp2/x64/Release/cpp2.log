@@ -1,0 +1,9 @@
+﻿  cpp2.cpp
+D:\CPPproj\cpp2\cpp2\cpp2.cpp(142,67): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
+D:\CPPproj\cpp2\cpp2\cpp2.cpp(221,59): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
+  Создание кода
+  1 of 8 functions (12.5%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Создание кода завершено
+  cpp2.vcxproj -> D:\CPPproj\cpp2\x64\Release\cpp2.exe

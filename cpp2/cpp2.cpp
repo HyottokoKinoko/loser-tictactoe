@@ -83,20 +83,6 @@ bool checkFilled(int field[3][3]) {
     }
 }
 
-bool checkWin(int field[3][3], int side) {
-    return findHorizontal(field, side) ||
-        findVertical(field, side) ||
-        findDiagonal(field, side);
-}
-
-void resetGame(int field[3][3], bool& gameover, bool& playerwin, bool& tie, bool& turn) {
-    generateField(field);
-    gameover = false;
-    playerwin = false;
-    tie = false;
-    turn = true;
-}
-
 int main(int argc, char* argv[]) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("Ошибка SDL_Init: %s", SDL_GetError());
@@ -105,7 +91,7 @@ int main(int argc, char* argv[]) {
     SDL_Renderer* renderer = nullptr;
     SDL_Window* window = nullptr;
 
-    if (!SDL_CreateWindowAndRenderer("Tic-Tac-Toe", 300, 500, 0, &window, &renderer)) {
+    if (!SDL_CreateWindowAndRenderer("Tic-Tac-Toe", 300, 400, 0, &window, &renderer)) {
         SDL_Quit();
         return 1;
     }
@@ -148,48 +134,51 @@ int main(int argc, char* argv[]) {
                 running = false;
             }
 
-            if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
+            if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT && gameover != true) {
                 SDL_FPoint mousePoint = { event.button.x, event.button.y };
 
                 for (int y = 0; y < 3; ++y) {
                     for (int x = 0; x < 3; ++x) {
                         SDL_FRect cell = drawCell(cellSize, 2.0f, x, y + 1.0f);
 
-                        if (gameover != true) {
-                            if (SDL_PointInRectFloat(&mousePoint, &cell) && field[y][x] == 0) {
-                                if (turn == true) {
-                                    field[y][x] = 1;
-                                    turn = false;
-                                }
-                                else {
-                                    field[y][x] = 2;
-                                    turn = true;
-                                }
+                        if (SDL_PointInRectFloat(&mousePoint, &cell) && field[y][x] == 0) {
+                            if (turn == true) {
+                                field[y][x] = 1;
+                                turn = false;
+                            }
+                            else {
+                                field[y][x] = 2;
+                                turn = true;
                             }
                         }
 
-                        SDL_FRect reset = {
-                            0.0f * cellSize + 2.0f,
-                            4.0f * cellSize + 2.0f,
-                            300.0f - (2.0f * 2.0f),
-                            100.0f - (2.0f * 2.0f)
-                        };
-
-                        if (SDL_PointInRectFloat(&mousePoint, &reset)) {
-                            resetGame(field, gameover, playerwin, tie, turn);
-                        }
-
-                        if (checkWin(field, 1)) {
+                        if (findHorizontal(field, 1) == true) {
                             gameover = true;
                             playerwin = true;
                         }
-                        else if (checkWin(field, 2)) {
+                        else if (findHorizontal(field, 2) == true) {
                             gameover = true;
-                            playerwin = false;
                         }
-                        else if (checkFilled(field)) {
+                        
+                        if (findVertical(field, 1) == true) {
                             gameover = true;
+                            playerwin = true;
+                        }
+                        else if (findVertical(field, 2) == true) {
+                            gameover = true;
+                        }
+                        
+                        if (findDiagonal(field, 1) == true) {
+                            gameover = true;
+                            playerwin = true;
+                        }
+                        else if (findDiagonal(field, 2) == true) {
+                            gameover = true;
+                        }
+
+                        if (checkFilled(field) == true) {
                             tie = true;
+                            gameover = true;
                         }
                     }
                 }
@@ -199,25 +188,12 @@ int main(int argc, char* argv[]) {
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderClear(renderer);
 
-        SDL_FRect reset = {
-        0.0f * cellSize + 2.0f,
-        4.0f * cellSize + 2.0f,
-        300.0f - (2.0f * 2.0f),
-        100.0f - (2.0f * 2.0f)
-        };
-
-        SDL_SetRenderDrawColor(renderer, 30, 30, 35, 255);
-        SDL_RenderFillRect(renderer, &reset);
-
         SDL_FRect upper_text = {
         0.30f * cellSize + 2.0f,
         -0.15f * cellSize + 2.0f,
         256.0f - (2.0f * 2.0f),
         128.0f - (2.0f * 2.0f)
         };
-
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-        SDL_RenderFillRect(renderer, &upper_text);
 
         if (turn == true && gameover == false) {
             SDL_RenderFillRect(renderer, &upper_text);

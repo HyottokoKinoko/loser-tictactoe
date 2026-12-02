@@ -148,21 +148,23 @@ int main(int argc, char* argv[]) {
                 running = false;
             }
 
-            if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT && gameover != true) {
+            if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
                 SDL_FPoint mousePoint = { event.button.x, event.button.y };
 
                 for (int y = 0; y < 3; ++y) {
                     for (int x = 0; x < 3; ++x) {
                         SDL_FRect cell = drawCell(cellSize, 2.0f, x, y + 1.0f);
 
-                        if (SDL_PointInRectFloat(&mousePoint, &cell) && field[y][x] == 0) {
-                            if (turn == true) {
-                                field[y][x] = 1;
-                                turn = false;
-                            }
-                            else {
-                                field[y][x] = 2;
-                                turn = true;
+                        if (gameover != true) {
+                            if (SDL_PointInRectFloat(&mousePoint, &cell) && field[y][x] == 0) {
+                                if (turn == true) {
+                                    field[y][x] = 1;
+                                    turn = false;
+                                }
+                                else {
+                                    field[y][x] = 2;
+                                    turn = true;
+                                }
                             }
                         }
 

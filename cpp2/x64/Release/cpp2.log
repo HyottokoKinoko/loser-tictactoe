@@ -1,6 +1,6 @@
 ﻿  cpp2.cpp
 D:\CPPproj\cpp2\cpp2\cpp2.cpp(156,67): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
-D:\CPPproj\cpp2\cpp2\cpp2.cpp(243,59): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
+D:\CPPproj\cpp2\cpp2\cpp2.cpp(245,59): warning C4244: аргумент: преобразование "int" в "float", возможна потеря данных
   Создание кода
   0 of 10 functions ( 0.0%) were compiled, the rest were copied from previous compilation.
     0 functions were new in current compilation

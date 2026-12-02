@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="cpp2/cpp2.vcxproj" />
+  <Project Path="cpp2/cpp2.vcxproj" Id="0c294197-131f-4626-ace6-5ba2db231c37" />
 </Solution>
